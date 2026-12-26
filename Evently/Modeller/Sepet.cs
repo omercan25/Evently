@@ -22,22 +22,12 @@ public class Sepet
 
     public Sepet(Etkinlik etkinlik)
     {
-        Etkinlik = etkinlik ?? throw new ArgumentNullException(nameof(etkinlik), "Etkinlik bilgisi boş olamaz.");
+        Etkinlik = etkinlik;
     }
 
     // Sepete bilet ekler. İlk bilet eklendiğinde 2 dakikalık UTC rezervasyon süresi başlar.
     public void BiletEkle(Bilet bilet)
     {
-        if (bilet == null)
-        {
-            throw new ArgumentNullException(nameof(bilet), "Bilet bilgisi boş olamaz.");
-        }
-
-        if (bilet.Koltuk.EtkinlikId != Etkinlik.EtkinlikId)
-        {
-            throw new InvalidOperationException("Farklı bir etkinliğe ait koltuk aynı sepete eklenemez.");
-        }
-
         if (_biletler.Any(b => b.Koltuk.KoltukId == bilet.Koltuk.KoltukId))
         {
             throw new InvalidOperationException("Bu koltuk zaten sepette bulunmaktadır.");
@@ -53,12 +43,12 @@ public class Sepet
     }
 
     // Belirtilen koltuğu sepetten çıkarır. Son koltuk çıkarıldığında süre sıfırlanır.
-    public bool BiletCikar(int koltukId)
+    public void BiletCikar(int koltukId)
     {
         var bilet = _biletler.FirstOrDefault(b => b.Koltuk.KoltukId == koltukId);
         if (bilet == null)
         {
-            return false;
+            return;
         }
 
         _biletler.Remove(bilet);
@@ -67,8 +57,6 @@ public class Sepet
         {
             BitisZamani = null;
         }
-
-        return true;
     }
 
     /// İndirim öncesi ara toplamı hesaplar.
@@ -82,12 +70,7 @@ public class Sepet
     /// Etkinliğe en az 15 gün varsa %25 erken rezervasyon indirimi uygular.
     public decimal IndirimHesapla()
     {
-        if (_biletler.Count == 0)
-        {
-            return 0m;
-        }
-
-        return _biletler.Sum(b => b.FiyatHesapla() - NihaiBiletFiyatiniAl(b));
+        return AraToplamHesapla() - ToplamHesapla();
     }
 
     /// İndirim düşüldükten sonraki nihai toplam tutarı hesaplar.
@@ -100,11 +83,6 @@ public class Sepet
     /// Tekil bir biletin indirimli nihai fiyatını 2 ondalık basamağa yuvarlayarak döndürür.
     public decimal NihaiBiletFiyatiniAl(Bilet bilet)
     {
-        if (bilet == null)
-        {
-            throw new ArgumentNullException(nameof(bilet));
-        }
-
         decimal fiyat = bilet.FiyatHesapla();
         if (ErkenRezervasyonaUygunMu())
         {

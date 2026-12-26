@@ -45,27 +45,12 @@ public class KoltukHaritasiKontrolu : UserControl
 
     public void HaritayiYukle(Etkinlik etkinlik, List<Koltuk> koltuklar)
     {
-        if (etkinlik == null)
-        {
-            throw new ArgumentNullException(nameof(etkinlik));
-        }
-
-        if (etkinlik.HaritaGenisligi <= 0 || etkinlik.HaritaYuksekligi <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(etkinlik), "Salon haritası boyutları pozitif olmalıdır.");
-        }
-
-        Koltuklar = koltuklar ?? throw new ArgumentNullException(nameof(koltuklar));
+        Koltuklar = koltuklar;
         SahneKonumu = etkinlik.SahneKonumu;
         HaritaGenisligi = etkinlik.HaritaGenisligi;
         HaritaYuksekligi = etkinlik.HaritaYuksekligi;
         _uzerindekiKoltuk = null;
 
-        Invalidate();
-    }
-
-    public void HaritayiYenile()
-    {
         Invalidate();
     }
 
@@ -75,14 +60,14 @@ public class KoltukHaritasiKontrolu : UserControl
     {
         base.OnPaint(e);
 
-        Graphics grafik = e.Graphics;
-        grafik.SmoothingMode = SmoothingMode.AntiAlias;
-        grafik.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-
         if (HaritaGenisligi <= 0 || HaritaYuksekligi <= 0)
         {
             return;
         }
+
+        Graphics grafik = e.Graphics;
+        grafik.SmoothingMode = SmoothingMode.AntiAlias;
+        grafik.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
         var (olcek, kaydirmaX, kaydirmaY) = DonusumuHesapla();
 
@@ -96,7 +81,7 @@ public class KoltukHaritasiKontrolu : UserControl
         grafik.Restore(grafikDurumu);
     }
 
-    public void SahneyiCiz(Graphics grafik)
+    private void SahneyiCiz(Graphics grafik)
     {
         float sahneGenisligi = HaritaGenisligi * 0.56f;
         float sahneYuksekligi = 46f;
@@ -123,7 +108,7 @@ public class KoltukHaritasiKontrolu : UserControl
         grafik.DrawString("SAHNE", sahneYaziTipi, yaziFircasi, sahneAlani, hizalama);
     }
 
-    public void KoltuklariCiz(Graphics grafik)
+    private void KoltuklariCiz(Graphics grafik)
     {
         using Font koltukYaziTipi = new("Segoe UI", 7.5f, FontStyle.Bold);
         using StringFormat hizalama = new()
@@ -134,21 +119,15 @@ public class KoltukHaritasiKontrolu : UserControl
 
         foreach (Koltuk koltuk in Koltuklar)
         {
-            if (koltuk.KonumX < 0 || koltuk.KonumY < 0 || koltuk.KonumX > HaritaGenisligi || koltuk.KonumY > HaritaYuksekligi)
-            {
-                continue;
-            }
-
             GraphicsState koltukDurumu = grafik.Save();
             grafik.TranslateTransform(koltuk.KonumX, koltuk.KonumY);
             grafik.RotateTransform(koltuk.DonusAcisi);
 
             RectangleF alan = new(-KoltukGenisligi / 2f, -KoltukYuksekligi / 2f, KoltukGenisligi, KoltukYuksekligi);
-            Color dolguRengi = KoltukRenginiAl(koltuk);
             bool uzerindeMi = _uzerindekiKoltuk?.KoltukId == koltuk.KoltukId && koltuk.Durum != KoltukDurumu.Satildi;
 
             using GraphicsPath yol = YuvarlatilmisDikdortgenOlustur(alan, 5f);
-            using SolidBrush firca = new(dolguRengi);
+            using SolidBrush firca = new(KoltukRenginiAl(koltuk));
             using Pen kenarKalemi = new(
                 uzerindeMi ? Color.FromArgb(38, 60, 88) : Color.FromArgb(60, 0, 0, 0),
                 uzerindeMi ? 2.2f : 1f);
@@ -164,7 +143,7 @@ public class KoltukHaritasiKontrolu : UserControl
         }
     }
 
-    public Color KoltukRenginiAl(Koltuk koltuk)
+    private static Color KoltukRenginiAl(Koltuk koltuk)
     {
         return koltuk.Durum switch
         {
@@ -176,7 +155,7 @@ public class KoltukHaritasiKontrolu : UserControl
         };
     }
 
-    public Koltuk? NoktadakiKoltuguBul(Point nokta)
+    private Koltuk? NoktadakiKoltuguBul(Point nokta)
     {
         if (Koltuklar.Count == 0 || HaritaGenisligi <= 0 || HaritaYuksekligi <= 0)
         {
@@ -215,12 +194,10 @@ public class KoltukHaritasiKontrolu : UserControl
         }
 
         Koltuk? tiklananKoltuk = NoktadakiKoltuguBul(e.Location);
-        if (tiklananKoltuk == null)
+        if (tiklananKoltuk != null)
         {
-            return;
+            KoltukTiklandi?.Invoke(this, tiklananKoltuk);
         }
-
-        KoltukTiklandi?.Invoke(this, tiklananKoltuk);
     }
 
     protected override void OnMouseMove(MouseEventArgs e)
@@ -228,18 +205,13 @@ public class KoltukHaritasiKontrolu : UserControl
         base.OnMouseMove(e);
 
         Koltuk? koltuk = NoktadakiKoltuguBul(e.Location);
-
         if (koltuk == _uzerindekiKoltuk)
         {
             return;
         }
 
         _uzerindekiKoltuk = koltuk;
-
-        Cursor = koltuk != null && koltuk.Durum != KoltukDurumu.Satildi
-            ? Cursors.Hand
-            : Cursors.Default;
-
+        Cursor = koltuk != null && koltuk.Durum != KoltukDurumu.Satildi ? Cursors.Hand : Cursors.Default;
         Invalidate();
     }
 
@@ -249,7 +221,6 @@ public class KoltukHaritasiKontrolu : UserControl
 
         _uzerindekiKoltuk = null;
         Cursor = Cursors.Default;
-
         Invalidate();
     }
 
@@ -259,17 +230,10 @@ public class KoltukHaritasiKontrolu : UserControl
         float uygunYukseklik = Math.Max(1f, Height - KenarBoslugu * 2f);
 
         float olcek = Math.Min(uygunGenislik / HaritaGenisligi, uygunYukseklik / HaritaYuksekligi);
-        float cizilenGenislik = HaritaGenisligi * olcek;
-        float cizilenYukseklik = HaritaYuksekligi * olcek;
-
-        float kaydirmaX = (Width - cizilenGenislik) / 2f;
-        float kaydirmaY = (Height - cizilenYukseklik) / 2f;
+        float kaydirmaX = (Width - HaritaGenisligi * olcek) / 2f;
+        float kaydirmaY = (Height - HaritaYuksekligi * olcek) / 2f;
 
         return (olcek, kaydirmaX, kaydirmaY);
-    }
-
-    private void InitializeComponent()
-    {
     }
 
     private static GraphicsPath YuvarlatilmisDikdortgenOlustur(RectangleF dikdortgen, float yaricap)

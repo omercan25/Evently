@@ -23,26 +23,12 @@ public class Koltuk
     public int KonumY { get; set; }
     public float DonusAcisi { get; set; }
 
-    public Koltuk()
-    {
-    }
-
-    public bool BosMu()
-    {
-        return Durum == KoltukDurumu.Bos;
-    }
-
     // Boş olan koltuğu geçici olarak kilitler (sepete ekleme).
     public void Kilitle()
     {
-        if (Durum == KoltukDurumu.Satildi)
+        if (Durum != KoltukDurumu.Bos)
         {
-            throw new InvalidOperationException("Satılmış bir koltuk seçilemez.");
-        }
-
-        if (Durum == KoltukDurumu.Kilitli)
-        {
-            throw new InvalidOperationException("Bu koltuk zaten seçili durumda.");
+            throw new InvalidOperationException("Bu koltuk seçilebilir durumda değil.");
         }
 
         Durum = KoltukDurumu.Kilitli;

@@ -16,13 +16,6 @@ public class Etkinlik
     public int HaritaGenisligi { get; set; }
     public int HaritaYuksekligi { get; set; }
 
-    // Salon kapasitesi ilgili etkinliğin toplam koltuk sayısından hesaplanır.
-    public int Kapasite { get; set; }
-
-    public Etkinlik()
-    {
-    }
-
     // Etkinliğin gelecekte olup olmadığını kontrol eder (Türkiye yerel saatine göre).
     public bool GelecekteMi()
     {

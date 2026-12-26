@@ -1,6 +1,5 @@
 using Evently.Modeller;
 using Evently.Servisler;
-using Microsoft.Data.SqlClient;
 
 namespace Evently.Formlar;
 
@@ -10,8 +9,6 @@ public partial class AnaForm : Form
     private readonly RezervasyonServisi _rezervasyonServisi = new();
     private readonly (Panel Kart, int EtkinlikId, Label AdEtiketi, Label BilgiEtiketi, Label MekanEtiketi, Label FiyatEtiketi)[] _etkinlikKartlari;
 
-    private List<Etkinlik> _tumEtkinlikler = new();
-    private List<SatinAlinanBiletBilgisi> _satilanBiletler = new();
     private Etkinlik? _seciliEtkinlik;
     private Panel? _seciliKart;
 
@@ -44,11 +41,7 @@ public partial class AnaForm : Form
         {
             Panel kart = oge.Kart;
 
-            void BuKartiSec(object? g, EventArgs e)
-            {
-                KartiSec(kart);
-            }
-
+            void BuKartiSec(object? g, EventArgs e) => KartiSec(kart);
             void BuKartiAc(object? g, EventArgs e)
             {
                 KartiSec(kart);
@@ -79,21 +72,19 @@ public partial class AnaForm : Form
         kart.BackColor = Color.FromArgb(228, 238, 248);
     }
 
-    private void EtkinlikleriKartlaraBagla()
+    private void EtkinlikleriKartlaraBagla(List<Etkinlik> etkinlikler)
     {
         foreach (var oge in _etkinlikKartlari)
         {
-            Etkinlik? eslesenEtkinlik = _tumEtkinlikler.FirstOrDefault(e => e.EtkinlikId == oge.EtkinlikId)
-                ?? _tumEtkinlikler.FirstOrDefault(e => string.Equals(e.Ad, oge.AdEtiketi.Text, StringComparison.OrdinalIgnoreCase));
+            Etkinlik? etkinlik = etkinlikler.FirstOrDefault(e => e.EtkinlikId == oge.EtkinlikId);
+            oge.Kart.Tag = etkinlik;
 
-            oge.Kart.Tag = eslesenEtkinlik;
-
-            if (eslesenEtkinlik != null)
+            if (etkinlik != null)
             {
-                eslesenEtkinlik.Ad = oge.AdEtiketi.Text;
-                oge.BilgiEtiketi.Text = $"{eslesenEtkinlik.Kategori}  |  {eslesenEtkinlik.EtkinlikTarihi:dd.MM.yyyy HH:mm}";
-                oge.MekanEtiketi.Text = eslesenEtkinlik.Mekan;
-                oge.FiyatEtiketi.Text = $"Başlangıç: {eslesenEtkinlik.TemelFiyat:N2} TL";
+                oge.AdEtiketi.Text = etkinlik.Ad;
+                oge.BilgiEtiketi.Text = $"{etkinlik.Kategori}  |  {etkinlik.EtkinlikTarihi:dd.MM.yyyy HH:mm}";
+                oge.MekanEtiketi.Text = etkinlik.Mekan;
+                oge.FiyatEtiketi.Text = $"Başlangıç: {etkinlik.TemelFiyat:N2} TL";
             }
         }
 
@@ -106,7 +97,6 @@ public partial class AnaForm : Form
     private void SatilanBiletSutunlariniAyarla()
     {
         dgvSatilanBiletler.AutoGenerateColumns = false;
-        dgvSatilanBiletler.Columns.Clear();
 
         dgvSatilanBiletler.Columns.Add(new DataGridViewTextBoxColumn
         {
@@ -164,25 +154,14 @@ public partial class AnaForm : Form
     {
         try
         {
-            _tumEtkinlikler = _etkinlikServisi.EtkinlikleriGetir();
-            _satilanBiletler = _rezervasyonServisi.SatilanBiletleriGetir();
-
-            EtkinlikleriKartlaraBagla();
-            dgvSatilanBiletler.DataSource = _satilanBiletler;
-        }
-        catch (SqlException hata)
-        {
-            MessageBox.Show(
-                $"SQL Server veritabanına bağlanılırken hata oluştu:\n{hata.Message}",
-                "Veritabanı Hatası",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error);
+            EtkinlikleriKartlaraBagla(_etkinlikServisi.EtkinlikleriGetir());
+            dgvSatilanBiletler.DataSource = _rezervasyonServisi.SatilanBiletleriGetir();
         }
         catch (Exception hata)
         {
             MessageBox.Show(
                 $"Veriler yüklenirken bir hata oluştu:\n{hata.Message}",
-                "Hata",
+                "Veritabanı Hatası",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }
@@ -232,23 +211,13 @@ public partial class AnaForm : Form
 
         try
         {
-            if (_rezervasyonServisi.BiletIptalEt(seciliBilet.BiletId))
-            {
-                VeritabanindanVerileriYukle();
-                MessageBox.Show(
-                    "Bilet başarıyla iptal edildi. İlgili koltuk tekrar satılabilir duruma getirildi.",
-                    "İptal Tamamlandı",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-            }
-        }
-        catch (SqlException hata)
-        {
+            _rezervasyonServisi.BiletIptalEt(seciliBilet.BiletId);
+            VeritabanindanVerileriYukle();
             MessageBox.Show(
-                $"Bilet iptal edilirken veritabanı hatası oluştu:\n{hata.Message}",
-                "Veritabanı Hatası",
+                "Bilet başarıyla iptal edildi. İlgili koltuk tekrar satılabilir duruma getirildi.",
+                "İptal Tamamlandı",
                 MessageBoxButtons.OK,
-                MessageBoxIcon.Error);
+                MessageBoxIcon.Information);
         }
         catch (Exception hata)
         {

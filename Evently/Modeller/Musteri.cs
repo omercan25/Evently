@@ -7,13 +7,8 @@ namespace Evently.Modeller;
    (GecerliMi) kendi içinde taşır; doğrulama mantığı formlara dağıtılmaz. */
 public class Musteri
 {
-    public int MusteriId { get; set; }
-    public string AdSoyad { get; set; } = string.Empty;
-    public string Eposta { get; set; } = string.Empty;
-
-    public Musteri()
-    {
-    }
+    public string AdSoyad { get; }
+    public string Eposta { get; }
 
     public Musteri(string adSoyad, string eposta)
     {
@@ -24,20 +19,15 @@ public class Musteri
     // Müşteri ad soyad ve e-posta bilgilerinin geçerli olup olmadığını doğrular.
     public bool GecerliMi()
     {
-        if (string.IsNullOrWhiteSpace(AdSoyad) || AdSoyad.Trim().Length < 2)
-        {
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(Eposta))
+        if (AdSoyad.Length < 2 || string.IsNullOrWhiteSpace(Eposta))
         {
             return false;
         }
 
         try
         {
-            var epostaAdresi = new MailAddress(Eposta.Trim());
-            return epostaAdresi.Address == Eposta.Trim() && Eposta.Contains('.');
+            var epostaAdresi = new MailAddress(Eposta);
+            return epostaAdresi.Address == Eposta && Eposta.Contains('.');
         }
         catch
         {

@@ -13,13 +13,7 @@ public abstract class Bilet
     // Protected yapıcı metot: Yalnızca bu sınıftan kalıtım alan alt sınıflar tarafından çağrılabilir.
     protected Bilet(Koltuk koltuk, decimal temelFiyat)
     {
-        Koltuk = koltuk ?? throw new ArgumentNullException(nameof(koltuk), "Koltuk bilgisi boş olamaz.");
-
-        if (temelFiyat <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(temelFiyat), "Temel fiyat sıfırdan büyük olmalıdır.");
-        }
-
+        Koltuk = koltuk;
         TemelFiyat = temelFiyat;
     }
 

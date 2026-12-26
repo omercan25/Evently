@@ -1,26 +1,20 @@
 using Evently.Enumlar;
 using Evently.Modeller;
 using Evently.Servisler;
-using Microsoft.Data.SqlClient;
 
 namespace Evently.Formlar;
 
 public partial class RezervasyonFormu : Form
 {
-    private readonly Etkinlik _etkinlik = null!;
+    private readonly Etkinlik _etkinlik;
     private readonly EtkinlikServisi _etkinlikServisi = new();
     private readonly RezervasyonServisi _rezervasyonServisi = new();
-    private readonly Sepet _sepet = null!;
+    private readonly Sepet _sepet;
     private List<Koltuk> _koltuklar = new();
-
-    public RezervasyonFormu()
-    {
-        InitializeComponent();
-    }
 
     public RezervasyonFormu(Etkinlik etkinlik)
     {
-        _etkinlik = etkinlik ?? throw new ArgumentNullException(nameof(etkinlik));
+        _etkinlik = etkinlik;
         _sepet = new Sepet(_etkinlik);
         InitializeComponent();
         RenkAciklamasiniOlustur();
@@ -37,7 +31,6 @@ public partial class RezervasyonFormu : Form
 
     private void RenkAciklamasiniOlustur()
     {
-        pnlRenkAciklamasi.Controls.Clear();
         var ogeler = new (string Etiket, Color Renk)[]
         {
             ("Boş VIP", Color.FromArgb(242, 183, 5)),
@@ -49,22 +42,20 @@ public partial class RezervasyonFormu : Form
         int konumX = 18;
         foreach (var (metin, renk) in ogeler)
         {
-            var kutu = new Panel
+            pnlRenkAciklamasi.Controls.Add(new Panel
             {
                 BackColor = renk,
                 Size = new Size(18, 18),
                 Location = new Point(konumX, 14)
-            };
-            var etiket = new Label
+            });
+            pnlRenkAciklamasi.Controls.Add(new Label
             {
                 Text = metin,
                 AutoSize = true,
                 Font = new Font("Segoe UI", 9.5F),
                 ForeColor = Color.FromArgb(50, 50, 50),
                 Location = new Point(konumX + 24, 14)
-            };
-            pnlRenkAciklamasi.Controls.Add(kutu);
-            pnlRenkAciklamasi.Controls.Add(etiket);
+            });
             konumX += 130;
         }
     }
@@ -90,63 +81,55 @@ public partial class RezervasyonFormu : Form
 
     private void koltukHaritasi_KoltukTiklandi(object? gonderen, Koltuk tiklananKoltuk)
     {
-        try
+        if (tiklananKoltuk.Durum == KoltukDurumu.Satildi)
         {
-            if (tiklananKoltuk.Durum == KoltukDurumu.Satildi)
-            {
-                MessageBox.Show(
-                    "Bu koltuk zaten satılmış olduğu için seçilemez.",
-                    "Koltuk Satılmış",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                return;
-            }
-
-            if (tiklananKoltuk.Durum == KoltukDurumu.Kilitli)
-            {
-                _sepet.BiletCikar(tiklananKoltuk.KoltukId);
-                tiklananKoltuk.SerbestBirak();
-
-                if (_sepet.BiletSayisi == 0)
-                {
-                    zamanlayiciRezervasyon.Stop();
-                }
-            }
-            else
-            {
-                // [OOP - Çok Biçimlilik (Polymorphism)]: Koltuğun türüne göre VipBilet veya NormalBilet
-                // nesnesi oluşturulur ancak ortak üst sınıf olan 'Bilet' referansıyla sepete eklenir.
-                Bilet bilet = tiklananKoltuk.Tur == BiletTuru.VIP
-                    ? new VipBilet(tiklananKoltuk, _etkinlik.TemelFiyat)
-                    : new NormalBilet(tiklananKoltuk, _etkinlik.TemelFiyat);
-
-                _sepet.BiletEkle(bilet);
-                tiklananKoltuk.Kilitle();
-
-                if (!zamanlayiciRezervasyon.Enabled)
-                {
-                    zamanlayiciRezervasyon.Start();
-                }
-            }
-
-            koltukHaritasi.HaritayiYenile();
-            KoltukSayaclariniGuncelle();
-            SepetOzetiniGuncelle();
+            MessageBox.Show(
+                "Bu koltuk zaten satılmış olduğu için seçilemez.",
+                "Koltuk Satılmış",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            return;
         }
-        catch (Exception hata)
+
+        if (tiklananKoltuk.Durum == KoltukDurumu.Kilitli)
         {
-            MessageBox.Show(hata.Message, "Koltuk Seçimi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            _sepet.BiletCikar(tiklananKoltuk.KoltukId);
+            tiklananKoltuk.SerbestBirak();
+
+            if (_sepet.BiletSayisi == 0)
+            {
+                zamanlayiciRezervasyon.Stop();
+            }
         }
+        else
+        {
+            // [OOP - Çok Biçimlilik (Polymorphism)]: Koltuğun türüne göre VipBilet veya NormalBilet
+            // nesnesi oluşturulur ancak ortak üst sınıf olan 'Bilet' referansıyla sepete eklenir.
+            Bilet bilet = tiklananKoltuk.Tur == BiletTuru.VIP
+                ? new VipBilet(tiklananKoltuk, _etkinlik.TemelFiyat)
+                : new NormalBilet(tiklananKoltuk, _etkinlik.TemelFiyat);
+
+            _sepet.BiletEkle(bilet);
+            tiklananKoltuk.Kilitle();
+
+            if (!zamanlayiciRezervasyon.Enabled)
+            {
+                zamanlayiciRezervasyon.Start();
+            }
+        }
+
+        koltukHaritasi.Invalidate();
+        SepetOzetiniGuncelle();
     }
 
     private void KoltukSayaclariniGuncelle()
     {
+        // Salon kapasitesi ilgili etkinliğin toplam koltuk sayısından hesaplanır.
         int toplam = _koltuklar.Count;
         int satilan = _koltuklar.Count(k => k.Durum == KoltukDurumu.Satildi);
-        int bos = toplam - satilan;
 
         lblKapasite.Text = $"Kapasite: {toplam}";
-        lblBosKoltuklar.Text = $"Boş: {bos}";
+        lblBosKoltuklar.Text = $"Boş: {toplam - satilan}";
         lblSatilanKoltuklar.Text = $"Satılan: {satilan}";
     }
 
@@ -170,7 +153,7 @@ public partial class RezervasyonFormu : Form
 
     private void KalanSureEtiketiniGuncelle()
     {
-        if (_sepet.BiletSayisi == 0 || !_sepet.BitisZamani.HasValue)
+        if (!_sepet.BitisZamani.HasValue)
         {
             lblKalanSure.Text = "Kalan Süre: --:--";
             return;
@@ -184,13 +167,7 @@ public partial class RezervasyonFormu : Form
     {
         if (_sepet.SuresiDolduMu())
         {
-            zamanlayiciRezervasyon.Stop();
-            SepetKoltuklariniSerbestBirak();
-            _sepet.Temizle();
-            koltukHaritasi.HaritayiYenile();
-            KoltukSayaclariniGuncelle();
-            SepetOzetiniGuncelle();
-
+            SepetiSifirla();
             MessageBox.Show(
                 "2 dakikalık rezervasyon süreniz dolduğu için seçili koltuklar serbest bırakıldı.",
                 "Süre Doldu",
@@ -202,8 +179,9 @@ public partial class RezervasyonFormu : Form
         KalanSureEtiketiniGuncelle();
     }
 
-    private void SepetKoltuklariniSerbestBirak()
+    private void SepetiSifirla()
     {
+        zamanlayiciRezervasyon.Stop();
         foreach (Bilet bilet in _sepet.Biletler)
         {
             if (bilet.Koltuk.Durum == KoltukDurumu.Kilitli)
@@ -211,16 +189,15 @@ public partial class RezervasyonFormu : Form
                 bilet.Koltuk.SerbestBirak();
             }
         }
+
+        _sepet.Temizle();
+        koltukHaritasi.Invalidate();
+        SepetOzetiniGuncelle();
     }
 
     private void btnTemizle_Tiklandi(object? gonderen, EventArgs e)
     {
-        zamanlayiciRezervasyon.Stop();
-        SepetKoltuklariniSerbestBirak();
-        _sepet.Temizle();
-        koltukHaritasi.HaritayiYenile();
-        KoltukSayaclariniGuncelle();
-        SepetOzetiniGuncelle();
+        SepetiSifirla();
     }
 
     private void btnSatinAl_Tiklandi(object? gonderen, EventArgs e)
@@ -248,12 +225,7 @@ public partial class RezervasyonFormu : Form
 
         if (_sepet.SuresiDolduMu())
         {
-            zamanlayiciRezervasyon.Stop();
-            SepetKoltuklariniSerbestBirak();
-            _sepet.Temizle();
-            koltukHaritasi.HaritayiYenile();
-            SepetOzetiniGuncelle();
-
+            SepetiSifirla();
             MessageBox.Show(
                 "Rezervasyon süreniz dolmuştur. Lütfen koltukları yeniden seçiniz.",
                 "Süre Doldu",
@@ -266,37 +238,24 @@ public partial class RezervasyonFormu : Form
 
         try
         {
-            bool basariliMi = _rezervasyonServisi.BiletleriSatinAl(musteri, _sepet);
-            if (basariliMi)
+            _rezervasyonServisi.BiletleriSatinAl(musteri, _sepet);
+
+            foreach (Bilet bilet in _sepet.Biletler)
             {
-                foreach (Bilet bilet in _sepet.Biletler)
-                {
-                    bilet.Koltuk.Sat();
-                }
-
-                decimal odenenToplam = _sepet.ToplamHesapla();
-                int biletAdedi = _sepet.BiletSayisi;
-
-                zamanlayiciRezervasyon.Stop();
-                _sepet.Temizle();
-                koltukHaritasi.HaritayiYenile();
-                KoltukSayaclariniGuncelle();
-                SepetOzetiniGuncelle();
-
-                MessageBox.Show(
-                    $"Satın alma işlemi başarıyla tamamlandı!\n\nBilet Adedi: {biletAdedi}\nÖdenen Tutar: {odenenToplam:N2} TL",
-                    "Satın Alma Başarılı",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                bilet.Koltuk.Sat();
             }
-        }
-        catch (SqlException hata)
-        {
+
+            decimal odenenToplam = _sepet.ToplamHesapla();
+            int biletAdedi = _sepet.BiletSayisi;
+
+            SepetiSifirla();
+            KoltukSayaclariniGuncelle();
+
             MessageBox.Show(
-                $"Veritabanı işlemi sırasında hata oluştu:\n{hata.Message}",
-                "Veritabanı Hatası",
+                $"Satın alma işlemi başarıyla tamamlandı!\n\nBilet Adedi: {biletAdedi}\nÖdenen Tutar: {odenenToplam:N2} TL",
+                "Satın Alma Başarılı",
                 MessageBoxButtons.OK,
-                MessageBoxIcon.Error);
+                MessageBoxIcon.Information);
         }
         catch (Exception hata)
         {
@@ -329,8 +288,6 @@ public partial class RezervasyonFormu : Form
 
     private void RezervasyonFormu_Kapaniyor(object? gonderen, FormClosingEventArgs e)
     {
-        zamanlayiciRezervasyon.Stop();
-        SepetKoltuklariniSerbestBirak();
-        _sepet.Temizle();
+        SepetiSifirla();
     }
 }
