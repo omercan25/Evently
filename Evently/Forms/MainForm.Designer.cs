@@ -2,14 +2,10 @@ namespace Evently.Forms;
 
 partial class MainForm
 {
-    private System.ComponentModel.IContainer? components = null;
+    private System.ComponentModel.IContainer components = null!;
 
     private Panel pnlHeader = null!;
     private Label lblTitle = null!;
-    private Label lblCategory = null!;
-    private ComboBox cmbCategory = null!;
-    private Label lblTicketSearch = null!;
-    private TextBox txtTicketSearch = null!;
     private Panel pnlContent = null!;
     private TabControl tabMain = null!;
     private TabPage tabEvents = null!;
@@ -67,12 +63,7 @@ partial class MainForm
 
     private void InitializeComponent()
     {
-        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
         pnlHeader = new Panel();
-        txtTicketSearch = new TextBox();
-        lblTicketSearch = new Label();
-        cmbCategory = new ComboBox();
-        lblCategory = new Label();
         lblTitle = new Label();
         pnlContent = new Panel();
         tabMain = new TabControl();
@@ -144,10 +135,6 @@ partial class MainForm
         // pnlHeader
         // 
         pnlHeader.BackColor = Color.FromArgb(255, 128, 0);
-        pnlHeader.Controls.Add(txtTicketSearch);
-        pnlHeader.Controls.Add(lblTicketSearch);
-        pnlHeader.Controls.Add(cmbCategory);
-        pnlHeader.Controls.Add(lblCategory);
         pnlHeader.Controls.Add(lblTitle);
         pnlHeader.Dock = DockStyle.Top;
         pnlHeader.Location = new Point(0, 0);
@@ -157,54 +144,6 @@ partial class MainForm
         pnlHeader.Size = new Size(1087, 101);
         pnlHeader.TabIndex = 2;
         // 
-        // txtTicketSearch
-        // 
-        txtTicketSearch.Font = new Font("Segoe UI", 10F);
-        txtTicketSearch.Location = new Point(760, 31);
-        txtTicketSearch.Margin = new Padding(3, 4, 3, 4);
-        txtTicketSearch.Name = "txtTicketSearch";
-        txtTicketSearch.PlaceholderText = "Bilet no, müşteri, etkinlik veya koltuk...";
-        txtTicketSearch.Size = new Size(299, 30);
-        txtTicketSearch.TabIndex = 0;
-        txtTicketSearch.Visible = false;
-        txtTicketSearch.TextChanged += txtTicketSearch_TextChanged;
-        // 
-        // lblTicketSearch
-        // 
-        lblTicketSearch.Font = new Font("Segoe UI", 10F);
-        lblTicketSearch.ForeColor = Color.White;
-        lblTicketSearch.Location = new Point(663, 31);
-        lblTicketSearch.Name = "lblTicketSearch";
-        lblTicketSearch.Size = new Size(97, 36);
-        lblTicketSearch.TabIndex = 1;
-        lblTicketSearch.Text = "Bilet Ara:";
-        lblTicketSearch.TextAlign = ContentAlignment.MiddleLeft;
-        lblTicketSearch.Visible = false;
-        // 
-        // cmbCategory
-        // 
-        cmbCategory.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbCategory.Font = new Font("Segoe UI", 10F);
-        cmbCategory.Location = new Point(1660, 31);
-        cmbCategory.Margin = new Padding(3, 4, 3, 4);
-        cmbCategory.Name = "cmbCategory";
-        cmbCategory.Size = new Size(257, 31);
-        cmbCategory.TabIndex = 2;
-        cmbCategory.SelectedIndexChanged += cmbCategory_SelectedIndexChanged;
-        // 
-        // lblCategory
-        // 
-        lblCategory.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        lblCategory.AutoSize = true;
-        lblCategory.Font = new Font("Segoe UI", 10F);
-        lblCategory.ForeColor = Color.White;
-        lblCategory.Location = new Point(1612, 35);
-        lblCategory.Name = "lblCategory";
-        lblCategory.Size = new Size(39, 23);
-        lblCategory.TabIndex = 3;
-        lblCategory.Text = "Tür:";
-        // 
         // lblTitle
         // 
         lblTitle.AutoSize = true;
@@ -213,7 +152,7 @@ partial class MainForm
         lblTitle.Location = new Point(23, 27);
         lblTitle.Name = "lblTitle";
         lblTitle.Size = new Size(121, 41);
-        lblTitle.TabIndex = 4;
+        lblTitle.TabIndex = 0;
         lblTitle.Text = "Evently";
         // 
         // pnlContent
@@ -225,7 +164,7 @@ partial class MainForm
         pnlContent.Margin = new Padding(3, 4, 3, 4);
         pnlContent.Name = "pnlContent";
         pnlContent.Padding = new Padding(23, 27, 23, 27);
-        pnlContent.Size = new Size(1087, 633);
+        pnlContent.Size = new Size(1087, 486);
         pnlContent.TabIndex = 0;
         // 
         // tabMain
@@ -238,7 +177,7 @@ partial class MainForm
         tabMain.Margin = new Padding(3, 4, 3, 4);
         tabMain.Name = "tabMain";
         tabMain.SelectedIndex = 0;
-        tabMain.Size = new Size(1041, 579);
+        tabMain.Size = new Size(1041, 432);
         tabMain.TabIndex = 0;
         tabMain.SelectedIndexChanged += tabMain_SelectedIndexChanged;
         // 
@@ -250,7 +189,7 @@ partial class MainForm
         tabEvents.Margin = new Padding(3, 4, 3, 4);
         tabEvents.Name = "tabEvents";
         tabEvents.Padding = new Padding(9, 11, 9, 11);
-        tabEvents.Size = new Size(1033, 543);
+        tabEvents.Size = new Size(1033, 396);
         tabEvents.TabIndex = 0;
         tabEvents.Text = "Etkinlikler";
         // 
@@ -269,7 +208,7 @@ partial class MainForm
         flpEvents.Margin = new Padding(3, 4, 3, 4);
         flpEvents.Name = "flpEvents";
         flpEvents.Padding = new Padding(7, 8, 7, 8);
-        flpEvents.Size = new Size(1015, 521);
+        flpEvents.Size = new Size(1015, 374);
         flpEvents.TabIndex = 0;
         flpEvents.Paint += flpEvents_Paint;
         // 
@@ -292,7 +231,7 @@ partial class MainForm
         // picHamlet
         // 
         picHamlet.BackColor = Color.FromArgb(240, 242, 245);
-        picHamlet.Image = (Image)resources.GetObject("picHamlet.Image");
+        picHamlet.Image = Properties.Resources.hamlet;
         picHamlet.Location = new Point(9, 11);
         picHamlet.Margin = new Padding(3, 4, 3, 4);
         picHamlet.Name = "picHamlet";
@@ -363,7 +302,7 @@ partial class MainForm
         // picCaz
         // 
         picCaz.BackColor = Color.FromArgb(240, 242, 245);
-        picCaz.Image = (Image)resources.GetObject("picCaz.Image");
+        picCaz.Image = Properties.Resources.caz_gecesi;
         picCaz.Location = new Point(9, 11);
         picCaz.Margin = new Padding(3, 4, 3, 4);
         picCaz.Name = "picCaz";
@@ -434,7 +373,7 @@ partial class MainForm
         // picTolgshow
         // 
         picTolgshow.BackColor = Color.FromArgb(240, 242, 245);
-        picTolgshow.Image = (Image)resources.GetObject("picTolgshow.Image");
+        picTolgshow.Image = Properties.Resources.tolgshow;
         picTolgshow.Location = new Point(9, 11);
         picTolgshow.Margin = new Padding(3, 4, 3, 4);
         picTolgshow.Name = "picTolgshow";
@@ -505,7 +444,7 @@ partial class MainForm
         // picTech27
         // 
         picTech27.BackColor = Color.FromArgb(240, 242, 245);
-        picTech27.Image = (Image)resources.GetObject("picTech27.Image");
+        picTech27.Image = Properties.Resources.teknoloji_zirvesi;
         picTech27.Location = new Point(9, 11);
         picTech27.Margin = new Padding(3, 4, 3, 4);
         picTech27.Name = "picTech27";
@@ -576,7 +515,7 @@ partial class MainForm
         // picRammstein
         // 
         picRammstein.BackColor = Color.FromArgb(240, 242, 245);
-        picRammstein.Image = (Image)resources.GetObject("picRammstein.Image");
+        picRammstein.Image = Properties.Resources.rammstein;
         picRammstein.Location = new Point(9, 11);
         picRammstein.Margin = new Padding(3, 4, 3, 4);
         picRammstein.Name = "picRammstein";
@@ -647,7 +586,7 @@ partial class MainForm
         // picAleksandrov
         // 
         picAleksandrov.BackColor = Color.FromArgb(240, 242, 245);
-        picAleksandrov.Image = (Image)resources.GetObject("picAleksandrov.Image");
+        picAleksandrov.Image = Properties.Resources.aleksandrov_kizil_ordu_korosu;
         picAleksandrov.Location = new Point(9, 11);
         picAleksandrov.Margin = new Padding(3, 4, 3, 4);
         picAleksandrov.Name = "picAleksandrov";
@@ -707,7 +646,7 @@ partial class MainForm
         tabSoldTickets.Margin = new Padding(3, 4, 3, 4);
         tabSoldTickets.Name = "tabSoldTickets";
         tabSoldTickets.Padding = new Padding(7, 8, 7, 8);
-        tabSoldTickets.Size = new Size(1047, 543);
+        tabSoldTickets.Size = new Size(1033, 396);
         tabSoldTickets.TabIndex = 1;
         tabSoldTickets.Text = "Satılan Biletler";
         // 
@@ -730,16 +669,16 @@ partial class MainForm
         dgvSoldTickets.RowHeadersWidth = 51;
         dgvSoldTickets.RowTemplate.Height = 32;
         dgvSoldTickets.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvSoldTickets.Size = new Size(1033, 527);
+        dgvSoldTickets.Size = new Size(1019, 380);
         dgvSoldTickets.TabIndex = 0;
         // 
         // pnlFooter
         // 
-        pnlFooter.BackColor = Color.FromArgb(245, 245, 245);
+        pnlFooter.BackColor = Color.FromArgb(255, 128, 0);
         pnlFooter.Controls.Add(btnCancelTicket);
         pnlFooter.Controls.Add(btnSelectEvent);
         pnlFooter.Dock = DockStyle.Bottom;
-        pnlFooter.Location = new Point(0, 734);
+        pnlFooter.Location = new Point(0, 587);
         pnlFooter.Margin = new Padding(3, 4, 3, 4);
         pnlFooter.Name = "pnlFooter";
         pnlFooter.Padding = new Padding(23, 16, 23, 16);
@@ -749,15 +688,15 @@ partial class MainForm
         // btnCancelTicket
         // 
         btnCancelTicket.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnCancelTicket.BackColor = Color.FromArgb(180, 60, 40);
+        btnCancelTicket.BackColor = Color.FromArgb(255, 128, 0);
         btnCancelTicket.FlatAppearance.BorderSize = 0;
         btnCancelTicket.FlatStyle = FlatStyle.Flat;
-        btnCancelTicket.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnCancelTicket.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
         btnCancelTicket.ForeColor = Color.White;
-        btnCancelTicket.Location = new Point(1738, 17);
+        btnCancelTicket.Location = new Point(0, 0);
         btnCancelTicket.Margin = new Padding(3, 4, 3, 4);
         btnCancelTicket.Name = "btnCancelTicket";
-        btnCancelTicket.Size = new Size(181, 51);
+        btnCancelTicket.Size = new Size(240, 85);
         btnCancelTicket.TabIndex = 0;
         btnCancelTicket.Text = "Bileti İptal Et";
         btnCancelTicket.UseVisualStyleBackColor = false;
@@ -766,16 +705,15 @@ partial class MainForm
         // 
         // btnSelectEvent
         // 
-        btnSelectEvent.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnSelectEvent.BackColor = Color.FromArgb(38, 60, 88);
+        btnSelectEvent.BackColor = Color.FromArgb(255, 128, 0);
         btnSelectEvent.FlatAppearance.BorderSize = 0;
         btnSelectEvent.FlatStyle = FlatStyle.Flat;
-        btnSelectEvent.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnSelectEvent.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
         btnSelectEvent.ForeColor = Color.White;
-        btnSelectEvent.Location = new Point(1738, 17);
+        btnSelectEvent.Location = new Point(841, 0);
         btnSelectEvent.Margin = new Padding(3, 4, 3, 4);
         btnSelectEvent.Name = "btnSelectEvent";
-        btnSelectEvent.Size = new Size(181, 51);
+        btnSelectEvent.Size = new Size(246, 85);
         btnSelectEvent.TabIndex = 1;
         btnSelectEvent.Text = "Koltuk Seç";
         btnSelectEvent.UseVisualStyleBackColor = false;
@@ -786,7 +724,7 @@ partial class MainForm
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(245, 245, 245);
-        ClientSize = new Size(1087, 819);
+        ClientSize = new Size(1087, 672);
         Controls.Add(pnlContent);
         Controls.Add(pnlFooter);
         Controls.Add(pnlHeader);
@@ -794,7 +732,6 @@ partial class MainForm
         MinimumSize = new Size(912, 624);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Evently - Etkinlik ve Biletleme Sistemi";
         WindowState = FormWindowState.Maximized;
         Load += MainForm_Load;
         pnlHeader.ResumeLayout(false);

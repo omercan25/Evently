@@ -3,12 +3,12 @@ GO
 
 SET IDENTITY_INSERT events ON;
 INSERT INTO events (event_id, name, category, event_date, venue, hall, base_price, stage_position, map_width, map_height) VALUES
-(1, N'Rock Konseri', N'Konser', DATEADD(DAY, 25, GETDATE()), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Top', 800, 600),
+(1, N'Rammstein', N'Konser', DATEADD(DAY, 25, GETDATE()), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Top', 800, 600),
 (2, N'Hamlet', N'Tiyatro', DATEADD(DAY, 7, GETDATE()), N'Zorlu PSM', N'Tiyatro', 300.00, N'Top', 800, 600),
-(3, N'Teknoloji Zirvesi', N'Konferans', DATEADD(DAY, 20, GETDATE()), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Bottom', 860, 600),
+(3, N'Tech''27 : AI Age', N'Konferans', DATEADD(DAY, 20, GETDATE()), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Bottom', 860, 600),
 (4, N'Caz Gecesi', N'Konser', DATEADD(DAY, 10, GETDATE()), N'CRR Konser Salonu', N'Yelpaze', 400.00, N'Top', 900, 640),
-(5, N'Klasik Müzik Dinletisi', N'Konser', DATEADD(DAY, 30, GETDATE()), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Top', 960, 680),
-(6, N'Stand-Up Gecesi', N'Stand-Up', DATEADD(DAY, 18, GETDATE()), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Top', 820, 580);
+(5, N'Aleksandrov Rus Kızılordu Korosu', N'Konser', DATEADD(DAY, 30, GETDATE()), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Top', 960, 680),
+(6, N'Tolgshow', N'Stand-Up', DATEADD(DAY, 18, GETDATE()), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Top', 820, 580);
 SET IDENTITY_INSERT events OFF;
 GO
 

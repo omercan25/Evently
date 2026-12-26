@@ -8,6 +8,8 @@ public partial class MainForm : Form
 {
     private readonly EventService _eventService = new();
     private readonly BookingService _bookingService = new();
+    private readonly (Panel Card, int EventId, Label NameLabel, Label MetaLabel, Label VenueLabel, Label PriceLabel)[] _eventCards;
+
     private List<Event> _allEvents = new();
     private List<PurchasedTicketInfo> _soldTickets = new();
     private Event? _selectedEvent;
@@ -16,6 +18,18 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+
+        _eventCards =
+        [
+            (cardRammstein, 1, lblRammsteinName, lblRammsteinMeta, lblRammsteinVenue, lblRammsteinPrice),
+            (cardHamlet, 2, lblHamletName, lblHamletMeta, lblHamletVenue, lblHamletPrice),
+            (cardTech27, 3, lblTech27Name, lblTech27Meta, lblTech27Venue, lblTech27Price),
+            (cardCaz, 4, lblCazName, lblCazMeta, lblCazVenue, lblCazPrice),
+            (cardAleksandrov, 5, lblAleksandrovName, lblAleksandrovMeta, lblAleksandrovVenue, lblAleksandrovPrice),
+            (cardTolgshow, 6, lblTolgshowName, lblTolgshowMeta, lblTolgshowVenue, lblTolgshowPrice)
+        ];
+
+        RegisterCardEvents();
         ConfigureSoldTicketsColumns();
     }
 
@@ -24,139 +38,68 @@ public partial class MainForm : Form
         LoadDataFromDatabase();
     }
 
-    private static string? GetEventImagePath(string eventName)
+    private void RegisterCardEvents()
     {
-        string? fileName = eventName.Trim().ToLowerInvariant() switch
+        foreach (var item in _eventCards)
         {
-            "hamlet" => "hamlet.png",
-            "caz gecesi" => "caz_gecesi.png",
-            "tolgshow" => "tolgshow.png",
-            "rammstein" => "rammstein.png",
-            "aleksandrov rus kızılordu korosu" => "aleksandrov_kizil_ordu_korosu.png",
-            "tech'27 : ai age" => "teknoloji_zirvesi.png",
-            _ => null
-        };
-
-        if (fileName == null)
-        {
-            return null;
-        }
-
-        string relativePath = Path.Combine(AppContext.BaseDirectory, "Images", fileName);
-        return File.Exists(relativePath) ? relativePath : null;
-    }
-
-    private void RenderEventCards(List<Event> events)
-    {
-        foreach (Control oldControl in flpEvents.Controls)
-        {
-            oldControl.Dispose();
-        }
-
-        flpEvents.Controls.Clear();
-        _selectedEvent = null;
-        _selectedCard = null;
-
-        foreach (Event eventItem in events)
-        {
-            var card = new Panel
-            {
-                Width = 270,
-                Height = 258,
-                Margin = new Padding(8),
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Cursor = Cursors.Hand,
-                Tag = eventItem
-            };
-
-            var picCover = new PictureBox
-            {
-                Location = new Point(8, 8),
-                Size = new Size(252, 142),
-                SizeMode = PictureBoxSizeMode.Zoom,
-                BackColor = Color.FromArgb(240, 242, 245),
-                Cursor = Cursors.Hand
-            };
-
-            string? imagePath = GetEventImagePath(eventItem.Name);
-            if (imagePath != null)
-            {
-                using var stream = new FileStream(imagePath, FileMode.Open, FileAccess.Read);
-                picCover.Image = Image.FromStream(stream);
-            }
-
-            var lblName = new Label
-            {
-                Text = eventItem.Name,
-                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(38, 60, 88),
-                Location = new Point(8, 156),
-                Size = new Size(252, 24),
-                AutoEllipsis = true,
-                Cursor = Cursors.Hand
-            };
-
-            var lblMeta = new Label
-            {
-                Text = $"{eventItem.Category}  |  {eventItem.EventDate:dd.MM.yyyy HH:mm}",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = Color.FromArgb(90, 90, 90),
-                Location = new Point(8, 182),
-                Size = new Size(252, 20),
-                AutoEllipsis = true,
-                Cursor = Cursors.Hand
-            };
-
-            var lblVenue = new Label
-            {
-                Text = eventItem.Venue,
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = Color.FromArgb(90, 90, 90),
-                Location = new Point(8, 202),
-                Size = new Size(252, 20),
-                AutoEllipsis = true,
-                Cursor = Cursors.Hand
-            };
-
-            var lblPrice = new Label
-            {
-                Text = $"Başlangıç: {eventItem.BasePrice:N2} TL",
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(47, 133, 90),
-                Location = new Point(8, 226),
-                Size = new Size(252, 22),
-                Cursor = Cursors.Hand
-            };
+            Panel card = item.Card;
 
             void SelectThisCard(object? s, EventArgs e)
             {
-                if (_selectedCard != null)
-                {
-                    _selectedCard.BackColor = Color.White;
-                }
-
-                _selectedCard = card;
-                _selectedEvent = eventItem;
-                card.BackColor = Color.FromArgb(228, 238, 248);
+                SelectCard(card);
             }
 
             void OpenThisCard(object? s, EventArgs e)
             {
-                SelectThisCard(s, e);
+                SelectCard(card);
                 OpenSelectedEvent();
             }
 
             card.Click += SelectThisCard;
             card.DoubleClick += OpenThisCard;
-            foreach (Control child in new Control[] { picCover, lblName, lblMeta, lblVenue, lblPrice })
+
+            foreach (Control child in card.Controls)
             {
+                child.Cursor = Cursors.Hand;
                 child.Click += SelectThisCard;
                 child.DoubleClick += OpenThisCard;
-                card.Controls.Add(child);
             }
+        }
+    }
 
-            flpEvents.Controls.Add(card);
+    private void SelectCard(Panel card)
+    {
+        if (_selectedCard != null)
+        {
+            _selectedCard.BackColor = Color.White;
+        }
+
+        _selectedCard = card;
+        _selectedEvent = card.Tag as Event;
+        card.BackColor = Color.FromArgb(228, 238, 248);
+    }
+
+    private void BindEventsToCards()
+    {
+        foreach (var item in _eventCards)
+        {
+            Event? matchedEvent = _allEvents.FirstOrDefault(e => e.EventId == item.EventId)
+                ?? _allEvents.FirstOrDefault(e => string.Equals(e.Name, item.NameLabel.Text, StringComparison.OrdinalIgnoreCase));
+
+            item.Card.Tag = matchedEvent;
+
+            if (matchedEvent != null)
+            {
+                matchedEvent.Name = item.NameLabel.Text;
+                item.MetaLabel.Text = $"{matchedEvent.Category}  |  {matchedEvent.EventDate:dd.MM.yyyy HH:mm}";
+                item.VenueLabel.Text = matchedEvent.Venue;
+                item.PriceLabel.Text = $"Başlangıç: {matchedEvent.BasePrice:N2} TL";
+            }
+        }
+
+        if (_selectedCard != null)
+        {
+            _selectedEvent = _selectedCard.Tag as Event;
         }
     }
 
@@ -224,9 +167,8 @@ public partial class MainForm : Form
             _allEvents = _eventService.GetEvents();
             _soldTickets = _bookingService.GetSoldTickets();
 
-            PopulateCategories();
-            ApplyFilters();
-            ApplySoldTicketFilter();
+            BindEventsToCards();
+            dgvSoldTickets.DataSource = _soldTickets;
         }
         catch (SqlException ex)
         {
@@ -246,67 +188,12 @@ public partial class MainForm : Form
         }
     }
 
-    private void PopulateCategories()
-    {
-        cmbCategory.SelectedIndexChanged -= cmbCategory_SelectedIndexChanged;
-        cmbCategory.Items.Clear();
-        cmbCategory.Items.Add("Tümü");
-
-        foreach (string category in _allEvents.Select(e => e.Category).Distinct().OrderBy(c => c))
-        {
-            cmbCategory.Items.Add(category);
-        }
-
-        cmbCategory.SelectedIndex = 0;
-        cmbCategory.SelectedIndexChanged += cmbCategory_SelectedIndexChanged;
-    }
-
-    private void ApplyFilters()
-    {
-        string selectedCategory = cmbCategory.SelectedItem?.ToString() ?? "Tümü";
-
-        IEnumerable<Event> filtered = _allEvents;
-
-        if (!string.IsNullOrWhiteSpace(selectedCategory) && selectedCategory != "Tümü")
-        {
-            filtered = filtered.Where(e => string.Equals(e.Category, selectedCategory, StringComparison.OrdinalIgnoreCase));
-        }
-
-        List<Event> result = filtered.ToList();
-        RenderEventCards(result);
-    }
-
-    private void ApplySoldTicketFilter()
-    {
-        string keyword = txtTicketSearch.Text.Trim();
-
-        IEnumerable<PurchasedTicketInfo> filtered = _soldTickets;
-        if (!string.IsNullOrWhiteSpace(keyword))
-        {
-            filtered = filtered.Where(t =>
-                t.TicketId.ToString().Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                t.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                t.CustomerEmail.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                t.EventName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                t.SeatNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                t.TicketType.Contains(keyword, StringComparison.OrdinalIgnoreCase));
-        }
-
-        dgvSoldTickets.DataSource = filtered.ToList();
-    }
-
-    private void txtTicketSearch_TextChanged(object? sender, EventArgs e)
-    {
-        ApplySoldTicketFilter();
-    }
-
-    private void cmbCategory_SelectedIndexChanged(object? sender, EventArgs e)
-    {
-        ApplyFilters();
-    }
     private void tabMain_SelectedIndexChanged(object? sender, EventArgs e)
     {
+        bool isSoldTicketsTab = tabMain.SelectedTab == tabSoldTickets;
 
+        btnSelectEvent.Visible = !isSoldTicketsTab;
+        btnCancelTicket.Visible = isSoldTicketsTab;
     }
 
     private void btnSelectEvent_Click(object? sender, EventArgs e)
@@ -402,8 +289,7 @@ public partial class MainForm : Form
         LoadDataFromDatabase();
     }
 
-    private void flpEvents_Paint(object sender, PaintEventArgs e)
+    private void flpEvents_Paint(object? sender, PaintEventArgs e)
     {
-
     }
 }

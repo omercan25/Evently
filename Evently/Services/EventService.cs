@@ -106,62 +106,6 @@ public class EventService
         return seats;
     }
 
-    public List<Event> SearchEvents(string keyword)
-    {
-        if (string.IsNullOrWhiteSpace(keyword))
-        {
-            return GetEvents();
-        }
-
-        var events = new List<Event>();
-        string sql = $@"
-            {BaseEventSelectSql}
-            WHERE e.name LIKE @keyword OR e.venue LIKE @keyword OR e.hall LIKE @keyword
-            {EventGroupBySql}
-            ORDER BY e.event_date ASC";
-
-        using var connection = Database.GetConnection();
-        connection.Open();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@keyword", $"%{keyword.Trim()}%");
-
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            events.Add(MapEvent(reader));
-        }
-
-        return events;
-    }
-
-    public List<Event> FilterByCategory(string category)
-    {
-        if (string.IsNullOrWhiteSpace(category) || category == "Tümü")
-        {
-            return GetEvents();
-        }
-
-        var events = new List<Event>();
-        string sql = $@"
-            {BaseEventSelectSql}
-            WHERE e.category = @category
-            {EventGroupBySql}
-            ORDER BY e.event_date ASC";
-
-        using var connection = Database.GetConnection();
-        connection.Open();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@category", category.Trim());
-
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            events.Add(MapEvent(reader));
-        }
-
-        return events;
-    }
-
     private static Event MapEvent(SqlDataReader reader)
     {
         return new Event

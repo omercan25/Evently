@@ -333,4 +333,14 @@ public partial class BookingForm : Form
         ReleaseCartSeats();
         _cart.Clear();
     }
+
+    private void lblSoldSeats_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblCapacity_Click(object sender, EventArgs e)
+    {
+
+    }
 }

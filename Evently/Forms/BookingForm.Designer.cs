@@ -4,9 +4,10 @@ namespace Evently.Forms;
 
 partial class BookingForm
 {
-    private System.ComponentModel.IContainer? components = null;
+    private System.ComponentModel.IContainer components = null!;
 
     private Panel pnlHeader = null!;
+    private Panel pnlSeatStats = null!;
     private Button btnBack = null!;
     private Label lblEventName = null!;
     private Label lblEventDate = null!;
@@ -49,13 +50,14 @@ partial class BookingForm
     {
         components = new System.ComponentModel.Container();
         pnlHeader = new Panel();
-        lblSoldSeats = new Label();
-        lblAvailableSeats = new Label();
-        lblCapacity = new Label();
         lblVenue = new Label();
         lblEventDate = new Label();
         lblEventName = new Label();
         btnBack = new Button();
+        pnlSeatStats = new Panel();
+        lblSoldSeats = new Label();
+        lblAvailableSeats = new Label();
+        lblCapacity = new Label();
         pnlLeft = new Panel();
         seatMap = new SeatMapControl();
         pnlLegend = new Panel();
@@ -76,6 +78,7 @@ partial class BookingForm
         lblCartTitle = new Label();
         reservationTimer = new System.Windows.Forms.Timer(components);
         pnlHeader.SuspendLayout();
+        pnlSeatStats.SuspendLayout();
         pnlLeft.SuspendLayout();
         pnlRight.SuspendLayout();
         SuspendLayout();
@@ -83,9 +86,6 @@ partial class BookingForm
         // pnlHeader
         // 
         pnlHeader.BackColor = Color.FromArgb(255, 128, 0);
-        pnlHeader.Controls.Add(lblSoldSeats);
-        pnlHeader.Controls.Add(lblAvailableSeats);
-        pnlHeader.Controls.Add(lblCapacity);
         pnlHeader.Controls.Add(lblVenue);
         pnlHeader.Controls.Add(lblEventDate);
         pnlHeader.Controls.Add(lblEventName);
@@ -94,65 +94,28 @@ partial class BookingForm
         pnlHeader.Location = new Point(0, 0);
         pnlHeader.Margin = new Padding(3, 4, 3, 4);
         pnlHeader.Name = "pnlHeader";
-        pnlHeader.Padding = new Padding(18, 16, 18, 16);
         pnlHeader.Size = new Size(1314, 123);
         pnlHeader.TabIndex = 2;
-        // 
-        // lblSoldSeats
-        // 
-        lblSoldSeats.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        lblSoldSeats.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblSoldSeats.ForeColor = Color.FromArgb(255, 190, 190);
-        lblSoldSeats.Location = new Point(2199, 80);
-        lblSoldSeats.Name = "lblSoldSeats";
-        lblSoldSeats.Size = new Size(177, 29);
-        lblSoldSeats.TabIndex = 0;
-        lblSoldSeats.Text = "Satılan: 0";
-        lblSoldSeats.TextAlign = ContentAlignment.MiddleRight;
-        // 
-        // lblAvailableSeats
-        // 
-        lblAvailableSeats.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        lblAvailableSeats.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblAvailableSeats.ForeColor = Color.FromArgb(144, 238, 144);
-        lblAvailableSeats.Location = new Point(2199, 47);
-        lblAvailableSeats.Name = "lblAvailableSeats";
-        lblAvailableSeats.Size = new Size(177, 29);
-        lblAvailableSeats.TabIndex = 1;
-        lblAvailableSeats.Text = "Boş: 0";
-        lblAvailableSeats.TextAlign = ContentAlignment.MiddleRight;
-        // 
-        // lblCapacity
-        // 
-        lblCapacity.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        lblCapacity.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblCapacity.ForeColor = Color.White;
-        lblCapacity.Location = new Point(2199, 13);
-        lblCapacity.Name = "lblCapacity";
-        lblCapacity.Size = new Size(177, 29);
-        lblCapacity.TabIndex = 2;
-        lblCapacity.Text = "Kapasite: 0";
-        lblCapacity.TextAlign = ContentAlignment.MiddleRight;
         // 
         // lblVenue
         // 
         lblVenue.AutoSize = true;
-        lblVenue.Font = new Font("Segoe UI", 10F);
+        lblVenue.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
         lblVenue.ForeColor = Color.FromArgb(220, 230, 240);
         lblVenue.Location = new Point(389, 61);
         lblVenue.Name = "lblVenue";
-        lblVenue.Size = new Size(120, 23);
+        lblVenue.Size = new Size(126, 23);
         lblVenue.TabIndex = 3;
         lblVenue.Text = "Mekân / Salon";
         // 
         // lblEventDate
         // 
         lblEventDate.AutoSize = true;
-        lblEventDate.Font = new Font("Segoe UI", 10F);
+        lblEventDate.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
         lblEventDate.ForeColor = Color.FromArgb(220, 230, 240);
         lblEventDate.Location = new Point(146, 61);
         lblEventDate.Name = "lblEventDate";
-        lblEventDate.Size = new Size(46, 23);
+        lblEventDate.Size = new Size(50, 23);
         lblEventDate.TabIndex = 4;
         lblEventDate.Text = "Tarih";
         // 
@@ -177,17 +140,66 @@ partial class BookingForm
         btnBack.Location = new Point(0, 0);
         btnBack.Margin = new Padding(3, 4, 3, 4);
         btnBack.Name = "btnBack";
-        btnBack.Size = new Size(107, 123);
+        btnBack.Size = new Size(123, 123);
         btnBack.TabIndex = 6;
         btnBack.Text = "← ";
         btnBack.UseVisualStyleBackColor = false;
         btnBack.Click += btnBack_Click;
+        // 
+        // pnlSeatStats
+        // 
+        pnlSeatStats.BackColor = Color.FromArgb(255, 128, 0);
+        pnlSeatStats.Controls.Add(lblSoldSeats);
+        pnlSeatStats.Controls.Add(lblAvailableSeats);
+        pnlSeatStats.Controls.Add(lblCapacity);
+        pnlSeatStats.Dock = DockStyle.Bottom;
+        pnlSeatStats.Location = new Point(18, 795);
+        pnlSeatStats.Margin = new Padding(3, 4, 3, 4);
+        pnlSeatStats.Name = "pnlSeatStats";
+        pnlSeatStats.Size = new Size(889, 61);
+        pnlSeatStats.TabIndex = 0;
+        // 
+        // lblSoldSeats
+        // 
+        lblSoldSeats.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        lblSoldSeats.ForeColor = Color.Maroon;
+        lblSoldSeats.Location = new Point(369, 4);
+        lblSoldSeats.Name = "lblSoldSeats";
+        lblSoldSeats.Size = new Size(177, 46);
+        lblSoldSeats.TabIndex = 0;
+        lblSoldSeats.Text = "Satılan: 0";
+        lblSoldSeats.TextAlign = ContentAlignment.MiddleRight;
+        lblSoldSeats.Click += lblSoldSeats_Click;
+        // 
+        // lblAvailableSeats
+        // 
+        lblAvailableSeats.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        lblAvailableSeats.ForeColor = Color.Green;
+        lblAvailableSeats.Location = new Point(186, 4);
+        lblAvailableSeats.Name = "lblAvailableSeats";
+        lblAvailableSeats.Size = new Size(177, 46);
+        lblAvailableSeats.TabIndex = 1;
+        lblAvailableSeats.Text = "Boş: 0";
+        lblAvailableSeats.TextAlign = ContentAlignment.MiddleRight;
+        // 
+        // lblCapacity
+        // 
+        lblCapacity.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        lblCapacity.ForeColor = Color.Black;
+        lblCapacity.Location = new Point(3, 4);
+        lblCapacity.Name = "lblCapacity";
+        lblCapacity.Size = new Size(177, 46);
+        lblCapacity.TabIndex = 2;
+        lblCapacity.Text = "Kapasite: 0";
+        lblCapacity.TextAlign = ContentAlignment.MiddleRight;
+        lblCapacity.Click += lblCapacity_Click;
         // 
         // pnlLeft
         // 
         pnlLeft.BackColor = Color.FromArgb(245, 245, 245);
         pnlLeft.Controls.Add(seatMap);
         pnlLeft.Controls.Add(pnlLegend);
+        pnlLeft.Controls.Add(pnlSeatStats);
         pnlLeft.Dock = DockStyle.Fill;
         pnlLeft.Location = new Point(0, 123);
         pnlLeft.Margin = new Padding(3, 4, 3, 4);
@@ -201,9 +213,9 @@ partial class BookingForm
         seatMap.BackColor = Color.White;
         seatMap.Dock = DockStyle.Fill;
         seatMap.Location = new Point(18, 21);
-        seatMap.Margin = new Padding(3, 4, 3, 4);
+        seatMap.Margin = new Padding(3, 4, 3, 24);
         seatMap.Name = "seatMap";
-        seatMap.Size = new Size(889, 774);
+        seatMap.Size = new Size(889, 713);
         seatMap.TabIndex = 0;
         seatMap.SeatClicked += seatMap_SeatClicked;
         // 
@@ -211,7 +223,7 @@ partial class BookingForm
         // 
         pnlLegend.BackColor = Color.White;
         pnlLegend.Dock = DockStyle.Bottom;
-        pnlLegend.Location = new Point(18, 795);
+        pnlLegend.Location = new Point(18, 734);
         pnlLegend.Margin = new Padding(3, 4, 3, 4);
         pnlLegend.Name = "pnlLegend";
         pnlLegend.Size = new Size(889, 61);
@@ -416,12 +428,12 @@ partial class BookingForm
         MinimumSize = new Size(1140, 891);
         Name = "BookingForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Evently - Koltuk Seçimi ve Satın Alma";
         WindowState = FormWindowState.Maximized;
         FormClosing += BookingForm_FormClosing;
         Load += BookingForm_Load;
         pnlHeader.ResumeLayout(false);
         pnlHeader.PerformLayout();
+        pnlSeatStats.ResumeLayout(false);
         pnlLeft.ResumeLayout(false);
         pnlRight.ResumeLayout(false);
         pnlRight.PerformLayout();

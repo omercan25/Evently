@@ -1,0 +1,5 @@
+
+Main form arkapalnın saydam evently (logo gibi) olacak
+'Sahne' rengi değişecek
+Kodları hafifletmek ve metot isimlerini Türkçe yapmak
+Tasarım öeğeli elle eklenmiş bigi oluşturulmalı
