@@ -1,18 +1,18 @@
-USE evently_db;
+﻿USE evently_db;
 GO
 
-SET IDENTITY_INSERT events ON;
-INSERT INTO events (event_id, name, category, event_date, venue, hall, base_price, stage_position, map_width, map_height) VALUES
-(1, N'Rammstein', N'Konser', DATEADD(DAY, 25, GETDATE()), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Top', 800, 600),
-(2, N'Hamlet', N'Tiyatro', DATEADD(DAY, 7, GETDATE()), N'Zorlu PSM', N'Tiyatro', 300.00, N'Top', 800, 600),
-(3, N'Tech''27 : AI Age', N'Konferans', DATEADD(DAY, 20, GETDATE()), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Bottom', 860, 600),
-(4, N'Caz Gecesi', N'Konser', DATEADD(DAY, 10, GETDATE()), N'CRR Konser Salonu', N'Yelpaze', 400.00, N'Top', 900, 640),
-(5, N'Aleksandrov Rus Kızılordu Korosu', N'Konser', DATEADD(DAY, 30, GETDATE()), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Top', 960, 680),
-(6, N'Tolgshow', N'Stand-Up', DATEADD(DAY, 18, GETDATE()), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Top', 820, 580);
-SET IDENTITY_INSERT events OFF;
+SET IDENTITY_INSERT etkinlikler ON;
+INSERT INTO etkinlikler (etkinlik_id, ad, kategori, etkinlik_tarihi, mekan, salon, temel_fiyat, sahne_konumu, harita_genisligi, harita_yuksekligi) VALUES
+(1, N'Rammstein', N'Konser', DATEADD(DAY, 25, GETDATE()), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Ust', 800, 600),
+(2, N'Hamlet', N'Tiyatro', DATEADD(DAY, 7, GETDATE()), N'Zorlu PSM', N'Tiyatro', 300.00, N'Ust', 800, 600),
+(3, N'Tech''27 : AI Age', N'Konferans', DATEADD(DAY, 20, GETDATE()), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Alt', 860, 600),
+(4, N'Caz Gecesi', N'Konser', DATEADD(DAY, 10, GETDATE()), N'CRR Konser Salonu', N'Yelpaze', 400.00, N'Ust', 900, 640),
+(5, N'Aleksandrov Rus Kızılordu Korosu', N'Konser', DATEADD(DAY, 30, GETDATE()), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Ust', 960, 680),
+(6, N'Tolgshow', N'Stand-Up', DATEADD(DAY, 18, GETDATE()), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Ust', 820, 580);
+SET IDENTITY_INSERT etkinlikler OFF;
 GO
 
-INSERT INTO seats (event_id, seat_number, block_name, row_number, ticket_type, position_x, position_y, rotation_angle) VALUES
+INSERT INTO koltuklar (etkinlik_id, koltuk_numarasi, blok_adi, sira_numarasi, bilet_turu, konum_x, konum_y, donus_acisi) VALUES
 (1, N'A1-1', N'A', 1, N'VIP', 130, 160, 0),
 (1, N'A1-2', N'A', 1, N'VIP', 182, 160, 0),
 (1, N'A1-3', N'A', 1, N'VIP', 234, 160, 0),

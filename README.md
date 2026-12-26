@@ -6,26 +6,26 @@ Evently, üniversite Nesne Tabanlı Programlama (OOP) dersi kapsamında gelişti
 ## Kullanılan Teknolojiler
 - **Programlama Dili:** C# (.NET 10, `net10.0-windows`)
 - **Arayüz:** Windows Forms (WinForms) + GDI+ (`System.Drawing`)
-- **Veritabanı:** Microsoft SQL Server (`evently_db`, SSMS üzerinden yönetim)
+- **Veritabanı:** Microsoft SQL Server (`evently_db`, `Veritabani/sema.sql` ve `Veritabani/veri.sql`)
 - **Veri Erişimi:** `Microsoft.Data.SqlClient` (Parametreli T-SQL sorguları ve Transaction)
 
 ## Proje Özellikleri
-- Etkinlik listeleme, arama ve kategoriye göre filtreleme
-- Her etkinliğe özel dinamik GDI+ salon oturma planı (Tiyatro, Yarım Daire, Yelpaze, Açılı Bloklar)
-- Yeniden boyutlandırmada en-boy oranı korunan ölçekleme ve döndürülmüş koltuklarda hassas tıklama algılama
-- VIP (2x) ve Normal (1x) bilet türleri
-- Etkinliğe 15 gün veya daha fazla süre varsa otomatik %25 erken rezervasyon indirimi
-- 2 dakikalık UTC tabanlı geçici koltuk rezervasyonu ve geri sayım sayacı
+- Etkinlik listeleme ve kart tabanlı seçim ekranı (`AnaForm`)
+- Her etkinliğe özel dinamik GDI+ salon oturma planı (`KoltukHaritasiKontrolu` - Tiyatro, Yarım Daire, Yelpaze, Açılı Bloklar)
+- Yeniden boyutlandırmada en-boy oranı korunan ölçekleme ve döndürülmüş koltuklarda hassas tıklama algılama (`NoktadakiKoltuguBul`)
+- VIP (2x) ve Normal (1x) bilet türleri (`VipBilet`, `NormalBilet`)
+- Etkinliğe 15 gün veya daha fazla süre varsa otomatik %25 erken rezervasyon indirimi (`ErkenRezervasyonaUygunMu`)
+- 2 dakikalık UTC tabanlı geçici koltuk rezervasyonu ve geri sayım sayacı (`Sepet`)
 
 ## OOP Prensiplerinin Uygulanışı
-- **Encapsulation:** `Seat.Status` yalnızca `Lock()`, `Release()` ve `Sell()` metotları ile değiştirilebilir; satılmış koltuklar yeniden seçilemez veya serbest bırakılamaz.
-- **Abstraction & Inheritance:** `Ticket` soyut (abstract) sınıfı ortak bilet yapısını tanımlar; `NormalTicket` ve `VipTicket` bu sınıftan kalıtım alır.
-- **Polymorphism:** `CalculatePrice()` metodu `NormalTicket` (1x) ve `VipTicket` (2x) sınıflarında override edilerek farklı fiyat hesaplamaları sağlar.
-- **Composition:** `Cart` sınıfı `Event` ve `List<Ticket>` nesnelerini içerir; `BookingForm` ise `SeatMapControl`, `EventService` ve `BookingService` bileşenlerini kullanır.
-- **Single Responsibility Principle:** Veri erişimi `Data/Database.cs` ve `Services/`, iş kuralları `Models/`, GDI+ çizimi `Controls/SeatMapControl.cs`, arayüz olayları `Forms/` içinde ayrılmıştır.
+- **Kapsülleme (Encapsulation):** `Koltuk.Durum` yalnızca `Kilitle()`, `SerbestBirak()` ve `Sat()` metotları ile değiştirilebilir; satılmış koltuklar yeniden seçilemez veya serbest bırakılamaz.
+- **Soyutlama ve Kalıtım (Abstraction & Inheritance):** `Bilet` soyut (`abstract`) sınıfı ortak bilet yapısını tanımlar; `NormalBilet` ve `VipBilet` bu sınıftan kalıtım alır.
+- **Çok Biçimlilik (Polymorphism):** `FiyatHesapla()` metodu `NormalBilet` (1x) ve `VipBilet` (2x) sınıflarında override edilerek farklı fiyat hesaplamaları sağlar.
+- **Bileşim (Composition):** `Sepet` sınıfı `Etkinlik` ve `List<Bilet>` nesnelerini içerir; `RezervasyonFormu` ise `KoltukHaritasiKontrolu`, `EtkinlikServisi` ve `RezervasyonServisi` bileşenlerini kullanır.
+- **Tek Sorumluluk İlkesi (SRP):** Veri erişimi `Veri/Veritabani.cs` ve `Servisler/`, iş kuralları `Modeller/`, GDI+ çizimi `Kontroller/KoltukHaritasiKontrolu.cs`, arayüz olayları `Formlar/` içinde ayrılmıştır.
 
 ## Test Senaryoları
-- Etkinlik listeleme, arama ve kategori filtreleme
+- Etkinlik listeleme ve etkinlik seçimi
 - 6 farklı salon geometrisinin doğru çizimi ve yeniden boyutlandırma sonrası tıklama doğruluğu
 - Normal (1x) ve VIP (2x) bilet fiyatları ile 15+ gün kalan etkinliklerde %25 indirim
 - 2 dakikalık rezervasyon süresinin başlaması, sıfırlanması ve dolduğunda koltukların serbest kalması

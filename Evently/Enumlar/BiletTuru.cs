@@ -1,7 +1,7 @@
-namespace Evently.Enums;
+namespace Evently.Enumlar;
 
 // Bilet türlerini temsil eder.
-public enum TicketType
+public enum BiletTuru
 {
     Normal = 0,
     VIP = 1

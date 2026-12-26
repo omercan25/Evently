@@ -23,11 +23,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Forms\BookingForm.cs">
+    <Compile Update="Formlar\RezervasyonFormu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\MainForm.cs">
+    <Compile Update="Formlar\AnaForm.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Kontroller\KoltukHaritasiKontrolu.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
