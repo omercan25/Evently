@@ -1,14 +1,16 @@
 ﻿USE evently_db;
 GO
 
+DECLARE @bugun DATETIME2 = CAST(CAST(GETDATE() AS DATE) AS DATETIME2);
+
 SET IDENTITY_INSERT etkinlikler ON;
 INSERT INTO etkinlikler (etkinlik_id, ad, kategori, etkinlik_tarihi, mekan, salon, temel_fiyat, sahne_konumu, harita_genisligi, harita_yuksekligi) VALUES
-(1, N'Rammstein', N'Konser', DATEADD(DAY, 25, GETDATE()), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Ust', 800, 600),
-(2, N'Hamlet', N'Tiyatro', DATEADD(DAY, 7, GETDATE()), N'Zorlu PSM', N'Tiyatro', 300.00, N'Ust', 800, 600),
-(3, N'Tech''27 : AI Age', N'Konferans', DATEADD(DAY, 20, GETDATE()), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Alt', 860, 600),
-(4, N'Caz Gecesi', N'Konser', DATEADD(DAY, 10, GETDATE()), N'CRR Konser Salonu', N'Yelpaze', 400.00, N'Ust', 900, 640),
-(5, N'Aleksandrov Rus Kızılordu Korosu', N'Konser', DATEADD(DAY, 30, GETDATE()), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Ust', 960, 680),
-(6, N'Tolgshow', N'Stand-Up', DATEADD(DAY, 18, GETDATE()), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Ust', 820, 580);
+(1, N'Rammstein', N'Konser', DATEADD(HOUR, 21, DATEADD(DAY, 25, @bugun)), N'Bostancı Gösteri Merkezi', N'Tiyatro', 500.00, N'Ust', 800, 600),
+(2, N'Hamlet', N'Tiyatro', DATEADD(MINUTE, 30, DATEADD(HOUR, 19, DATEADD(DAY, 7, @bugun))), N'Zorlu PSM', N'Tiyatro', 300.00, N'Ust', 800, 600),
+(3, N'Tech''27 : AI Age', N'Konferans', DATEADD(HOUR, 10, DATEADD(DAY, 20, @bugun)), N'Lütfi Kırdar Kongre Merkezi', N'Yarım Daire', 250.00, N'Alt', 860, 600),
+(4, N'Caz Gecesi', N'Konser', DATEADD(HOUR, 22, DATEADD(DAY, 10, @bugun)), N'CRR Konser Salonu', N'Yelpaze', 400.00, N'Ust', 900, 640),
+(5, N'Aleksandrov Rus Kızılordu Korosu', N'Konser', DATEADD(HOUR, 20, DATEADD(DAY, 30, @bugun)), N'AKM Opera Salonu', N'Yelpaze', 350.00, N'Ust', 960, 680),
+(6, N'Tolgshow', N'Stand-Up', DATEADD(MINUTE, 30, DATEADD(HOUR, 20, DATEADD(DAY, 18, @bugun))), N'BKM Mutfak', N'Açılı Salon', 320.00, N'Ust', 820, 580);
 SET IDENTITY_INSERT etkinlikler OFF;
 GO
 

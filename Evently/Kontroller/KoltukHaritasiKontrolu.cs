@@ -10,7 +10,7 @@ namespace Evently.Kontroller;
    kullanılabilir bir özel görsel bileşen haline gelir.
    [OOP - Tek Sorumluluk İlkesi (SRP)]: Yalnızca koltuk haritasının çizimi (GDI+) ve fare etkileşiminden
    sorumludur; fiyat hesaplama veya veritabanı işlemleri yapmaz. */
-public class KoltukHaritasiKontrolu : UserControl
+public partial class KoltukHaritasiKontrolu : UserControl
 {
     private const float KoltukGenisligi = 34f;
     private const float KoltukYuksekligi = 28f;
@@ -38,9 +38,9 @@ public class KoltukHaritasiKontrolu : UserControl
 
     public KoltukHaritasiKontrolu()
     {
+        InitializeComponent();
         DoubleBuffered = true;
         ResizeRedraw = true;
-        BackColor = Color.White;
     }
 
     public void HaritayiYukle(Etkinlik etkinlik, List<Koltuk> koltuklar)
