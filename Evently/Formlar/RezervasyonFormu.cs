@@ -157,6 +157,9 @@ namespace Evently.Formlar
             _sepet.Temizle();
             koltukHaritasi.Invalidate();
             SepetOzetiniGuncelle();
+
+            txtAdSoyad.Clear();
+            txtEposta.Clear();
         }
 
         private void btnTemizle_Tiklandi(object gonderen, EventArgs e)
