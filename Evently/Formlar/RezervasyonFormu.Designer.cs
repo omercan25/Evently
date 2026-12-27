@@ -29,7 +29,9 @@ namespace Evently.Formlar
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RezervasyonFormu));
             pnlUstBilgi = new Panel();
+            pictureBox1 = new PictureBox();
             lblMekan = new Label();
             lblEtkinlikTarihi = new Label();
             lblEtkinlikAdi = new Label();
@@ -39,7 +41,7 @@ namespace Evently.Formlar
             lblBosKoltuklar = new Label();
             lblKapasite = new Label();
             pnlSol = new Panel();
-            koltukHaritasi = new Kontroller.KoltukHaritasiKontrolu();
+            koltukHaritasi = new Evently.Kontroller.KoltukHaritasiKontrolu();
             pnlRenkAciklamasi = new Panel();
             lblRenkSatilmis = new Label();
             pnlRenkSatilmis = new Panel();
@@ -66,6 +68,7 @@ namespace Evently.Formlar
             lblSepetBaslik = new Label();
             zamanlayiciRezervasyon = new System.Windows.Forms.Timer(components);
             pnlUstBilgi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlKoltukIstatistikleri.SuspendLayout();
             pnlSol.SuspendLayout();
             pnlRenkAciklamasi.SuspendLayout();
@@ -75,6 +78,7 @@ namespace Evently.Formlar
             // pnlUstBilgi
             // 
             pnlUstBilgi.BackColor = Color.FromArgb(255, 128, 0);
+            pnlUstBilgi.Controls.Add(pictureBox1);
             pnlUstBilgi.Controls.Add(lblMekan);
             pnlUstBilgi.Controls.Add(lblEtkinlikTarihi);
             pnlUstBilgi.Controls.Add(lblEtkinlikAdi);
@@ -85,6 +89,19 @@ namespace Evently.Formlar
             pnlUstBilgi.Name = "pnlUstBilgi";
             pnlUstBilgi.Size = new Size(1314, 123);
             pnlUstBilgi.TabIndex = 2;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(1051, 16);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(240, 100);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 7;
+            pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
             // 
             // lblMekan
             // 
@@ -231,7 +248,7 @@ namespace Evently.Formlar
             lblRenkSatilmis.ForeColor = Color.FromArgb(50, 50, 50);
             lblRenkSatilmis.Location = new Point(432, 14);
             lblRenkSatilmis.Name = "lblRenkSatilmis";
-            lblRenkSatilmis.Size = new Size(63, 21);
+            lblRenkSatilmis.Size = new Size(65, 21);
             lblRenkSatilmis.TabIndex = 7;
             lblRenkSatilmis.Text = "Satılmış";
             // 
@@ -269,7 +286,7 @@ namespace Evently.Formlar
             lblRenkNormal.ForeColor = Color.FromArgb(50, 50, 50);
             lblRenkNormal.Location = new Point(172, 14);
             lblRenkNormal.Name = "lblRenkNormal";
-            lblRenkNormal.Size = new Size(87, 21);
+            lblRenkNormal.Size = new Size(92, 21);
             lblRenkNormal.TabIndex = 3;
             lblRenkNormal.Text = "Boş Normal";
             // 
@@ -288,7 +305,7 @@ namespace Evently.Formlar
             lblRenkVip.ForeColor = Color.FromArgb(50, 50, 50);
             lblRenkVip.Location = new Point(42, 14);
             lblRenkVip.Name = "lblRenkVip";
-            lblRenkVip.Size = new Size(63, 21);
+            lblRenkVip.Size = new Size(62, 21);
             lblRenkVip.TabIndex = 1;
             lblRenkVip.Text = "Boş VIP";
             // 
@@ -505,6 +522,7 @@ namespace Evently.Formlar
             Load += RezervasyonFormu_Yuklendi;
             pnlUstBilgi.ResumeLayout(false);
             pnlUstBilgi.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlKoltukIstatistikleri.ResumeLayout(false);
             pnlSol.ResumeLayout(false);
             pnlRenkAciklamasi.ResumeLayout(false);
@@ -552,5 +570,6 @@ namespace Evently.Formlar
         private Label lblKalanSure;
         private Label lblSepetBaslik;
         private System.Windows.Forms.Timer zamanlayiciRezervasyon;
+        private PictureBox pictureBox1;
     }
 }

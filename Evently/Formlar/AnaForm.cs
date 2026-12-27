@@ -189,5 +189,10 @@ namespace Evently.Formlar
             Show();
             VeritabanindanVerileriYukle();
         }
+
+        private void flpEtkinlikler_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

@@ -28,10 +28,10 @@ namespace Evently.Formlar
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnaForm));
             pnlUstBilgi = new Panel();
-            lblBaslik = new Label();
             pnlIcerik = new Panel();
             sekmeAna = new TabControl();
             sekmeEtkinlikler = new TabPage();
@@ -85,6 +85,7 @@ namespace Evently.Formlar
             pnlAltBilgi = new Panel();
             btnBiletIptal = new Button();
             btnEtkinlikSec = new Button();
+            pictureBox1 = new PictureBox();
             pnlUstBilgi.SuspendLayout();
             pnlIcerik.SuspendLayout();
             sekmeAna.SuspendLayout();
@@ -105,12 +106,13 @@ namespace Evently.Formlar
             sekmeSatilanBiletler.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSatilanBiletler).BeginInit();
             pnlAltBilgi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlUstBilgi
             // 
             pnlUstBilgi.BackColor = Color.FromArgb(255, 128, 0);
-            pnlUstBilgi.Controls.Add(lblBaslik);
+            pnlUstBilgi.Controls.Add(pictureBox1);
             pnlUstBilgi.Dock = DockStyle.Top;
             pnlUstBilgi.Location = new Point(0, 0);
             pnlUstBilgi.Margin = new Padding(3, 4, 3, 4);
@@ -119,20 +121,10 @@ namespace Evently.Formlar
             pnlUstBilgi.Size = new Size(1087, 101);
             pnlUstBilgi.TabIndex = 2;
             // 
-            // lblBaslik
-            // 
-            lblBaslik.AutoSize = true;
-            lblBaslik.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            lblBaslik.ForeColor = Color.White;
-            lblBaslik.Location = new Point(23, 27);
-            lblBaslik.Name = "lblBaslik";
-            lblBaslik.Size = new Size(121, 41);
-            lblBaslik.TabIndex = 0;
-            lblBaslik.Text = "Evently";
-            // 
             // pnlIcerik
             // 
             pnlIcerik.BackColor = Color.White;
+            pnlIcerik.BackgroundImageLayout = ImageLayout.None;
             pnlIcerik.Controls.Add(sekmeAna);
             pnlIcerik.Dock = DockStyle.Fill;
             pnlIcerik.Location = new Point(0, 101);
@@ -172,6 +164,8 @@ namespace Evently.Formlar
             // 
             flpEtkinlikler.AutoScroll = true;
             flpEtkinlikler.BackColor = Color.FromArgb(245, 245, 245);
+            flpEtkinlikler.BackgroundImage = (Image)resources.GetObject("flpEtkinlikler.BackgroundImage");
+            flpEtkinlikler.BackgroundImageLayout = ImageLayout.Center;
             flpEtkinlikler.Controls.Add(kartHamlet);
             flpEtkinlikler.Controls.Add(kartCaz);
             flpEtkinlikler.Controls.Add(kartTolgshow);
@@ -185,6 +179,7 @@ namespace Evently.Formlar
             flpEtkinlikler.Padding = new Padding(7, 8, 7, 8);
             flpEtkinlikler.Size = new Size(1015, 374);
             flpEtkinlikler.TabIndex = 0;
+            flpEtkinlikler.Paint += flpEtkinlikler_Paint;
             // 
             // kartHamlet
             // 
@@ -812,8 +807,8 @@ namespace Evently.Formlar
             // sutunTutar
             // 
             sutunTutar.DataPropertyName = "NihaiFiyat";
-            dataGridViewCellStyle1.Format = "N2";
-            sutunTutar.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.Format = "N2";
+            sutunTutar.DefaultCellStyle = dataGridViewCellStyle3;
             sutunTutar.FillWeight = 11F;
             sutunTutar.HeaderText = "Ödenen Tutar";
             sutunTutar.MinimumWidth = 6;
@@ -823,8 +818,8 @@ namespace Evently.Formlar
             // sutunTarih
             // 
             sutunTarih.DataPropertyName = "SatinAlmaTarihi";
-            dataGridViewCellStyle2.Format = "dd.MM.yyyy HH:mm";
-            sutunTarih.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Format = "dd.MM.yyyy HH:mm";
+            sutunTarih.DefaultCellStyle = dataGridViewCellStyle4;
             sutunTarih.FillWeight = 16F;
             sutunTarih.HeaderText = "Satın Alma Tarihi";
             sutunTarih.MinimumWidth = 6;
@@ -878,6 +873,17 @@ namespace Evently.Formlar
             btnEtkinlikSec.UseVisualStyleBackColor = false;
             btnEtkinlikSec.Click += btnEtkinlikSec_Tiklandi;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImageLayout = ImageLayout.None;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(27, 1);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(240, 100);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -895,7 +901,6 @@ namespace Evently.Formlar
             WindowState = FormWindowState.Maximized;
             Load += AnaForm_Yuklendi;
             pnlUstBilgi.ResumeLayout(false);
-            pnlUstBilgi.PerformLayout();
             pnlIcerik.ResumeLayout(false);
             sekmeAna.ResumeLayout(false);
             sekmeEtkinlikler.ResumeLayout(false);
@@ -915,13 +920,13 @@ namespace Evently.Formlar
             sekmeSatilanBiletler.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvSatilanBiletler).EndInit();
             pnlAltBilgi.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private Panel pnlUstBilgi;
-        private Label lblBaslik;
         private Panel pnlIcerik;
         private TabControl sekmeAna;
         private TabPage sekmeEtkinlikler;
@@ -975,5 +980,6 @@ namespace Evently.Formlar
         private Label lblAleksandrovBilgi;
         private Label lblAleksandrovMekan;
         private Label lblAleksandrovFiyat;
+        private PictureBox pictureBox1;
     }
 }

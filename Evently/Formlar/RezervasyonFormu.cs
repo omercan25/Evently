@@ -254,5 +254,10 @@ namespace Evently.Formlar
         {
             SepetiSifirla();
         }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
