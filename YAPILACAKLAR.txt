@@ -1,4 +1,0 @@
-
-Main form arkapalnın saydam evently (logo gibi) olacak
-'Sahne' rengi değişecek
-Kodları hafifletmek
