@@ -28,10 +28,11 @@ namespace Evently.Formlar
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnaForm));
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnaForm));
             pnlUstBilgi = new Panel();
+            pictureBox1 = new PictureBox();
             pnlIcerik = new Panel();
             sekmeAna = new TabControl();
             sekmeEtkinlikler = new TabPage();
@@ -85,8 +86,8 @@ namespace Evently.Formlar
             pnlAltBilgi = new Panel();
             btnBiletIptal = new Button();
             btnEtkinlikSec = new Button();
-            pictureBox1 = new PictureBox();
             pnlUstBilgi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlIcerik.SuspendLayout();
             sekmeAna.SuspendLayout();
             sekmeEtkinlikler.SuspendLayout();
@@ -106,7 +107,6 @@ namespace Evently.Formlar
             sekmeSatilanBiletler.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSatilanBiletler).BeginInit();
             pnlAltBilgi.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlUstBilgi
@@ -120,6 +120,17 @@ namespace Evently.Formlar
             pnlUstBilgi.Padding = new Padding(23, 19, 23, 19);
             pnlUstBilgi.Size = new Size(1087, 101);
             pnlUstBilgi.TabIndex = 2;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImageLayout = ImageLayout.None;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(27, 1);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(240, 100);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
             // 
             // pnlIcerik
             // 
@@ -841,16 +852,16 @@ namespace Evently.Formlar
             // 
             // btnBiletIptal
             // 
-            btnBiletIptal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnBiletIptal.Anchor = AnchorStyles.Top;
             btnBiletIptal.BackColor = Color.FromArgb(255, 128, 0);
             btnBiletIptal.FlatAppearance.BorderSize = 0;
             btnBiletIptal.FlatStyle = FlatStyle.Flat;
             btnBiletIptal.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
             btnBiletIptal.ForeColor = Color.White;
-            btnBiletIptal.Location = new Point(0, 0);
+            btnBiletIptal.Location = new Point(420, 0);
             btnBiletIptal.Margin = new Padding(3, 4, 3, 4);
             btnBiletIptal.Name = "btnBiletIptal";
-            btnBiletIptal.Size = new Size(240, 85);
+            btnBiletIptal.Size = new Size(246, 85);
             btnBiletIptal.TabIndex = 0;
             btnBiletIptal.Text = "Bileti İptal Et";
             btnBiletIptal.UseVisualStyleBackColor = false;
@@ -859,12 +870,13 @@ namespace Evently.Formlar
             // 
             // btnEtkinlikSec
             // 
+            btnEtkinlikSec.Anchor = AnchorStyles.Top;
             btnEtkinlikSec.BackColor = Color.FromArgb(255, 128, 0);
             btnEtkinlikSec.FlatAppearance.BorderSize = 0;
             btnEtkinlikSec.FlatStyle = FlatStyle.Flat;
             btnEtkinlikSec.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
             btnEtkinlikSec.ForeColor = Color.White;
-            btnEtkinlikSec.Location = new Point(841, 0);
+            btnEtkinlikSec.Location = new Point(420, 0);
             btnEtkinlikSec.Margin = new Padding(3, 4, 3, 4);
             btnEtkinlikSec.Name = "btnEtkinlikSec";
             btnEtkinlikSec.Size = new Size(246, 85);
@@ -872,17 +884,6 @@ namespace Evently.Formlar
             btnEtkinlikSec.Text = "Koltuk Seç";
             btnEtkinlikSec.UseVisualStyleBackColor = false;
             btnEtkinlikSec.Click += btnEtkinlikSec_Tiklandi;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.BackgroundImageLayout = ImageLayout.None;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(27, 1);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(240, 100);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
             // 
             // AnaForm
             // 
@@ -901,6 +902,7 @@ namespace Evently.Formlar
             WindowState = FormWindowState.Maximized;
             Load += AnaForm_Yuklendi;
             pnlUstBilgi.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlIcerik.ResumeLayout(false);
             sekmeAna.ResumeLayout(false);
             sekmeEtkinlikler.ResumeLayout(false);
@@ -920,7 +922,6 @@ namespace Evently.Formlar
             sekmeSatilanBiletler.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvSatilanBiletler).EndInit();
             pnlAltBilgi.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
